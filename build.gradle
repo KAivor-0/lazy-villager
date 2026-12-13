@@ -23,13 +23,17 @@ def versionProps = new Properties()
 versionFile.withInputStream { versionProps.load(it) }
 versionProps.each { k, v -> ext.set(k as String, v as String) }
 
-// Text replacements applied to the shared code for older eras ("newest name" -> "old name").
+// Text replacements applied to the shared code for older versions ("newest name" -> "old name").
 def ERA_REPLACEMENTS = [
-    mc26: [:],
-    mc1_21_11: [:],
+    none: [:],
+    mc1_21_11: [
+        'EntityTypes.': 'EntityType.', 'entity.EntityTypes;': 'entity.EntityType;',
+        'Blocks.BED.pick(DyeColor.RED)': 'Blocks.RED_BED',
+        'helper.setTime(': 'helper.getLevel().setDayTime(',
+    ],
     mc1_21_1: [:],
 ]
-def replacements = ERA_REPLACEMENTS[era]
+def replacements = ERA_REPLACEMENTS[renames]
 
 subprojects {
     version = "${mod_version}+${minecraft_version}-${project.name}"

@@ -34,6 +34,9 @@ fabricApi {
 sourceSets.gametest.java.srcDir(shared_gametest_java)
 sourceSets.gametest.resources.srcDir(rootProject.file('common/src/gametest/resources'))
 
+// Each Minecraft version gets its own test world (worlds can't be shared between versions)
+loom.runs.matching { it.name == 'gameTest' }.configureEach { runDir = "run/${minecraft_version}/gametest" }
+
 // Benchmark: ./gradlew :fabric:runGameTest -Pbenchmark   (optionally -Pvillagers=400)
 if (project.hasProperty('benchmark')) {
     def villagers = project.findProperty('villagers') ?: '200'

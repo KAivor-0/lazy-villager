@@ -5,12 +5,10 @@ import com.lazyvillager.test.LazyVillagerBenchmark;
 import com.lazyvillager.test.LazyVillagerTests;
 import java.util.List;
 import java.util.function.Consumer;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.FunctionGameTestInstance;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestData;
-import net.minecraft.gametest.framework.TestEnvironmentDefinition;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.neoforged.bus.api.IEventBus;
@@ -41,7 +39,7 @@ public final class NeoForgeGameTests {
         });
 
         modBus.addListener((RegisterGameTestsEvent event) -> {
-            Holder<TestEnvironmentDefinition<?>> environment = event.registerEnvironment(id("default"));
+            var environment = event.registerEnvironment(id("default"));
             for (LazyVillagerTests.Case test : tests) {
                 ResourceKey<Consumer<GameTestHelper>> function = ResourceKey.create(Registries.TEST_FUNCTION, id(test.name()));
                 event.registerTest(id(test.name()), new FunctionGameTestInstance(
