@@ -38,7 +38,26 @@ cells (no frozen or odd poses), and with a player online the server reported 198
 ![Close-up of lazy librarians](screenshots/26.4-hall-closeup.jpg)
 
 Not covered yet: trading through the trade screen by hand, iron farms and breeders in survival,
-and other mods (Lithium, ServerCore, C2ME).
+and other mods (ServerCore, C2ME). Lithium: tested, see below.
+
+## With Lithium: 8 / 8 builds pass all 11 checks
+
+Same test with the official Lithium release for each build (from Modrinth, checksums verified).
+Lithium loaded with all its options on in every run, and the logs show no mixin conflicts.
+
+| Build | Lithium | Checks | Tick time, mod off → on |
+|---|---|---|---|
+| 26.4 Fabric | 0.27.0 | 11/11 | 6.07 → 1.90 ms |
+| 26.4 NeoForge | 0.27.0 | 11/11 | 5.87 → 2.20 ms |
+| 26.3 Fabric | 0.26.6 | 11/11 | 6.17 → 2.43 ms |
+| 26.3 NeoForge | 0.26.6 | 11/11 | 6.17 → 2.50 ms |
+| 1.21.11 Fabric | 0.21.4 | 11/11 | 6.23 → 3.13 ms |
+| 1.21.11 NeoForge | 0.21.4 | 11/11 | 5.90 → 2.67 ms |
+| 1.21.1 Fabric | 0.15.4 | 11/11 | 4.87 → 2.80 ms |
+| 1.21.1 NeoForge | 0.15.4 | 11/11 | 6.07 → 3.50 ms |
+
+Lithium alone already makes the hall cheaper (the "off" column is lower than without Lithium), and
+Lazy Villager still removes about half to two thirds of what is left: the two stack.
 
 ## Re-run
 

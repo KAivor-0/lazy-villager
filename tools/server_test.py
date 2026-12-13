@@ -164,9 +164,10 @@ def main():
         print(f"  {'PASS' if ok else 'FAIL'}  {name}  {detail}", flush=True)
 
     jar = prepare(folder, mc, loader)
-    print(f"== {mc} {loader}: {jar}", flush=True)
+    others = sorted(j.name for j in (folder / "mods").glob("*.jar") if not j.name.startswith(("lazyvillager-", "fabric-api-")))
+    print(f"== {mc} {loader}: {jar}" + (f" + {', '.join(others)}" if others else ""), flush=True)
     s = Server(folder, mc, loader)
-    result = {"minecraft": mc, "loader": loader, "jar": jar, "checks": checks}
+    result = {"minecraft": mc, "loader": loader, "jar": jar, "other_mods": others, "checks": checks}
     try:
         s.start()
         check("server starts with the mod", any("Lazy Villager" in l and "loaded on" in l for l in s.log),
@@ -252,7 +253,7 @@ def main():
     check("no errors or warnings from the mod in the log", not bad, "; ".join(bad[:3]))
 
     result["passed"] = all(c["ok"] for c in checks)
-    (folder / "lazyvillager-server-test.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    (folder / ("lazyvillager-server-test" + ("-with-" + "-".join(o.split("-")[0] for o in others) if others else "") + ".json")).write_text(json.dumps(result, indent=2), encoding="utf-8")
     print(f"== {mc} {loader}: {'ALL PASSED' if result['passed'] else 'FAILED'}", flush=True)
     sys.exit(0 if result["passed"] else 1)
 

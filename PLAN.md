@@ -102,7 +102,7 @@ placed nearby, or the config/admin says so. Its brain memories are kept, so it c
 |---|---|
 | Restocking breaks | Covered by a game test on both loaders |
 | Iron farms or breeders stop | Bed rule + job rule; game tests cover both. Still test 2 real iron farm designs |
-| Conflicts with Lithium, ServerCore, C2ME, "Let Me Get Out", other villager mods | To test |
+| Conflicts with Lithium, ServerCore, C2ME, "Let Me Get Out", other villager mods | Lithium: none (tested). Others to test |
 | Vanilla code differs between 1.21.1, 1.21.11 and 26.x | Done: small Compat classes per era, all tests pass on every version |
 | Villager looks "frozen" in a weird pose | Looks at its customer; check visually in a real client |
 
@@ -119,7 +119,9 @@ placed nearby, or the config/admin says so. Its brain memories are kept, so it c
    - Game tests (DONE): trapped vs. free villager, wake on open, unemployed, bed rule, boat,
      restock, keep-awake, keep-awake saved, commands.
    - Manual (TODO): real trading hall in a client, iron farm, breeder, minecarts.
-   - Compatibility (TODO): Lithium, ServerCore, C2ME.
+   - Real servers (DONE): all 8 release jars pass 11 checks on real servers (`docs/REAL-SERVER-TESTS.md`),
+     26.4 also looked at in the game window.
+   - Compatibility: Lithium (DONE, all 8 builds pass); ServerCore, C2ME (TODO).
 8. **Benchmark** (DONE): automated, see `benchmarks/RESULTS.md`. 200 villagers: 4.69 -> 0.71 ms/tick
    (-85%), 400 villagers: 10.12 -> 1.46 ms/tick (-86%), same on NeoForge.
    Re-run: `./gradlew :fabric:runGameTest -Pbenchmark -Pvillagers=200`.
