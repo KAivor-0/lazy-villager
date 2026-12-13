@@ -1,12 +1,12 @@
 package com.lazyvillager;
 
+import com.lazyvillager.compat.Compat;
 import com.lazyvillager.duck.LazyVillagerState;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import net.minecraft.ChatFormatting;
-import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -42,7 +42,7 @@ public final class LazyCommands {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
             Commands.literal(LazyVillager.MOD_ID)
-                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                .requires(Compat.isAdmin())
                 .then(Commands.literal("stats").executes(c -> stats(c.getSource())))
                 .then(Commands.literal("reload").executes(c -> reload(c.getSource())))
                 .then(Commands.literal("why")
@@ -74,7 +74,7 @@ public final class LazyCommands {
             if (villagers == 0) continue;
             totalLazy += lazy;
             totalVillagers += villagers;
-            String line = level.dimension().identifier() + ": " + lazy + " / " + villagers + " villagers lazy"
+            String line = Compat.dimensionId(level) + ": " + lazy + " / " + villagers + " villagers lazy"
                 + (keptAwake > 0 ? " (" + keptAwake + " kept awake)" : "");
             source.sendSuccess(() -> Component.literal(line), false);
         }

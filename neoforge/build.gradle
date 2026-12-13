@@ -6,7 +6,7 @@ plugins {
 // Automated in-game tests (shared with Fabric): ./gradlew :neoforge:runGameTestServer
 sourceSets {
     gametest {
-        java.srcDir rootProject.file('common/src/gametest/java')
+        java.srcDir shared_gametest_java
         resources.srcDir rootProject.file('common/src/gametest/resources')
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
@@ -18,12 +18,12 @@ neoForge {
     addModdingDependenciesTo(sourceSets.gametest)
 
     runs {
-        client { client(); gameDirectory = file('run/client') }
-        server { server(); programArgument '--nogui'; gameDirectory = file('run/server') }
+        client { client(); gameDirectory = file("run/${minecraft_version}/client") }
+        server { server(); programArgument '--nogui'; gameDirectory = file("run/${minecraft_version}/server") }
         gameTestServer {
             type = 'gameTestServer'
             sourceSet = sourceSets.gametest
-            gameDirectory = file('run/gametest')
+            gameDirectory = file("run/${minecraft_version}/gametest")
             systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
             // Benchmark: ./gradlew :neoforge:runGameTestServer -Pbenchmark   (optionally -Pvillagers=400)
             if (project.hasProperty('benchmark')) {
@@ -45,7 +45,7 @@ neoForge {
     }
 }
 
-// Fills in neoforge.mods.toml from gradle.properties
+// Fills in neoforge.mods.toml from gradle.properties and versions/<mc>.properties
 def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
     def props = [
         mod_id: mod_id, mod_name: mod_name, mod_version: project.version,
@@ -55,7 +55,7 @@ def generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     inputs.properties props
     expand props
     from 'src/main/templates'
-    into 'build/generated/sources/modMetadata'
+    into layout.buildDirectory.dir('generated/sources/modMetadata')
 }
 sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata

@@ -11,11 +11,7 @@ import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Villager.class)
 public abstract class VillagerMixin implements LazyVillagerState {
@@ -24,8 +20,6 @@ public abstract class VillagerMixin implements LazyVillagerState {
     @Unique private boolean lazyvillager$wasPassenger;
     @Unique private long lazyvillager$cooldownUntil;
     @Unique private boolean lazyvillager$keepAwake;
-
-    @Unique private static final String KEEP_AWAKE_KEY = "lazyvillager_keep_awake";
 
     /** Skip the expensive brain tick while the villager is lazy. */
     @WrapOperation(
@@ -39,18 +33,6 @@ public abstract class VillagerMixin implements LazyVillagerState {
         if (LazyLogic.shouldTickBrain((Villager) (Object) this, level)) {
             original.call(brain, level, body);
         }
-    }
-
-    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
-    private void lazyvillager$save(ValueOutput output, CallbackInfo ci) {
-        if (this.lazyvillager$keepAwake) {
-            output.putBoolean(KEEP_AWAKE_KEY, true);
-        }
-    }
-
-    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
-    private void lazyvillager$load(ValueInput input, CallbackInfo ci) {
-        this.lazyvillager$keepAwake = input.getBooleanOr(KEEP_AWAKE_KEY, false);
     }
 
     @Override public boolean lazyvillager$isLazy() { return this.lazyvillager$lazy; }

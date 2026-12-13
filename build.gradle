@@ -1,7 +1,40 @@
-// Shared settings for both loaders. Loader specific setup lives in fabric/ and neoforge/.
+// Builds one Minecraft version at a time: ./gradlew build -Pmc=26.3
+// Version specific values come from versions/<mc>.properties. Each version builds into
+// <loader>/build/<mc>/, so switching versions doesn't mix caches.
+//
+// Shared code lives in common/src/main/java and is written against the newest Minecraft (26.x).
+// For older versions it is copied with a few text replacements (renamed classes and packages,
+// see ERA_REPLACEMENTS below), and the files in common/src/<era>/java are added on top:
+// small version specific classes (Compat, save/load mixin) whose code really differs.
+// common/src/versions/<mc>/java holds the odd file that differs inside one era.
+
+plugins {
+    id 'net.fabricmc.fabric-loom' apply false
+    id 'net.fabricmc.fabric-loom-remap' apply false
+    id 'net.neoforged.moddev' apply false
+}
+
+def versionFile = file("versions/${mc}.properties")
+if (!versionFile.exists()) {
+    throw new GradleException("Unknown Minecraft version '${mc}'. Available: " +
+        file('versions').list().findAll { it.endsWith('.properties') }.collect { it - '.properties' }.sort().join(', '))
+}
+def versionProps = new Properties()
+versionFile.withInputStream { versionProps.load(it) }
+versionProps.each { k, v -> ext.set(k as String, v as String) }
+
+// Text replacements applied to the shared code for older eras ("newest name" -> "old name").
+def ERA_REPLACEMENTS = [
+    mc26: [:],
+    mc1_21_11: [:],
+    mc1_21_1: [:],
+]
+def replacements = ERA_REPLACEMENTS[era]
+
 subprojects {
     version = "${mod_version}+${minecraft_version}-${project.name}"
     group = mod_group
+    layout.buildDirectory = file("build/${minecraft_version}")
 
     pluginManager.withPlugin('java') {
         base { archivesName = mod_id }
@@ -16,8 +49,38 @@ subprojects {
             options.release = java_version as int
         }
 
-        // Code shared by every loader lives in /common and is compiled into each loader jar.
-        sourceSets.main.java.srcDir(rootProject.file('common/src/main/java'))
+        // Shared code (main and game tests), as-is or with this era's replacements.
+        ['main', 'gametest'].each { kind ->
+            def source = rootProject.file("common/src/${kind}/java")
+            if (replacements.isEmpty()) {
+                ext.set("shared_${kind}_java", source)
+            } else {
+                def task = tasks.register("prepareShared${kind.capitalize()}Java", Sync) {
+                    from source
+                    into layout.buildDirectory.dir("generated/shared/${kind}")
+                    inputs.property('replacements', replacements.toString())
+                    def rules = new LinkedHashMap<String, String>(replacements)
+                    filter { String line ->
+                        String out = line
+                        rules.each { from, to -> out = out.replace(from, to) }
+                        out
+                    }
+                }
+                ext.set("shared_${kind}_java", task)
+            }
+        }
+
+        sourceSets.main.java.srcDir(shared_main_java)
+        sourceSets.main.java.srcDir(rootProject.file("common/src/${era}/java"))
+        // Single files that differ between versions of the same era
+        def versionJava = rootProject.file("common/src/versions/${minecraft_version}/java")
+        if (versionJava.exists()) sourceSets.main.java.srcDir(versionJava)
         sourceSets.main.resources.srcDir(rootProject.file('common/src/main/resources'))
+
+        tasks.named('processResources', ProcessResources) {
+            def javaLevel = java_version
+            inputs.property('java_version', javaLevel)
+            filesMatching('lazyvillager.mixins.json') { expand java_version: javaLevel }
+        }
     }
 }

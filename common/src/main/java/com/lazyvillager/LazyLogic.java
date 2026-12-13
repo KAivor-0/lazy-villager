@@ -1,5 +1,6 @@
 package com.lazyvillager;
 
+import com.lazyvillager.compat.Compat;
 import com.lazyvillager.duck.LazyVillagerState;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -7,7 +8,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.npc.villager.Villager;
@@ -104,7 +104,7 @@ public final class LazyLogic {
         if (jobSite.isEmpty()) return "no job site";
         if (jobSite.get().dimension() != level.dimension()) return "job site in another dimension";
         BlockPos jobPos = jobSite.get().pos();
-        if (!level.getPoiManager().exists(jobPos, poi -> villager.getVillagerData().profession().value().heldJobSite().test(poi))) {
+        if (!level.getPoiManager().exists(jobPos, poi -> Compat.holdsJobSite(villager, poi))) {
             return "job site block missing at " + jobPos.toShortString();
         }
 
@@ -226,7 +226,7 @@ public final class LazyLogic {
     }
 
     static void tryWork(Villager villager, ServerLevel level, long time) {
-        Activity activity = level.environmentAttributes().getValue(EnvironmentAttributes.VILLAGER_ACTIVITY, villager.position());
+        Activity activity = Compat.scheduledActivity(villager, level);
         if (activity != Activity.WORK) {
             return;
         }
@@ -243,7 +243,7 @@ public final class LazyLogic {
         if (LazyConfig.get().workSounds) {
             villager.playWorkSound();
         }
-        if (villager.shouldRestock(level)) {
+        if (Compat.shouldRestock(villager, level)) {
             villager.restock();
         }
     }

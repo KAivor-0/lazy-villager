@@ -6,7 +6,8 @@ pluginManagement {
         gradlePluginPortal()
     }
     plugins {
-        id 'net.fabricmc.fabric-loom' version "${loom_version}"
+        id 'net.fabricmc.fabric-loom' version "${loom_version}"        // Minecraft 26.1+ (unobfuscated)
+        id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"  // Minecraft 1.21.11 and older
         id 'net.neoforged.moddev' version "${moddev_version}"
     }
 }

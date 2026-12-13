@@ -170,7 +170,7 @@ public final class LazyVillagerTests {
         MinecraftServer server = helper.getLevel().getServer();
         for (String command : new String[] {"lazyvillager stats", "lazyvillager reload"}) {
             boolean[] succeeded = {false};
-            CommandSourceStack source = server.createCommandSourceStack(helper.getLevel())
+            CommandSourceStack source = server.createCommandSourceStack().withLevel(helper.getLevel())
                 .withSuppressedOutput()
                 .withCallback((success, result) -> succeeded[0] = success);
             server.getCommands().performPrefixedCommand(source, command);
