@@ -11,6 +11,7 @@ Everything to paste or upload is in this folder:
 | `images/showcase-hall.png` | Gallery image 1 (set as featured) |
 | `images/showcase-trading.png`, `images/showcase-row.png` | Gallery images 2 and 3 |
 | `images/benchmark-chart.png` | Gallery image 4 |
+| `images/benchmark-chart-800.png` | The chart inside the CurseForge description (800 px wide) |
 | `images/logo.png`, `images/logo-original.png` | Banner / anything else (your original design is kept) |
 | `../../dist/*.jar` | The 8 files to upload |
 
@@ -68,7 +69,8 @@ Everything to paste or upload is in this folder:
 1. Create a project (Minecraft → Mods): name, summary, icon (`images/icon-512.png`).
 2. **Categories:** Performance if offered, plus Server Utility and Mobs.
 3. **Description:** switch the editor to Markdown and paste `DESCRIPTION.md`. Use the chart's link
-   from the Images tab in place of `PASTE-CHART-IMAGE-URL-HERE`, and the trading hall shot's link in
+   from the Images tab in place of `PASTE-CHART-IMAGE-URL-HERE` (upload `benchmark-chart-800.png`
+   for this, since the full-size chart is too wide for the description), and the trading hall shot's link in
    place of `PASTE-HALL-IMAGE-URL-HERE`.
 4. **Images:** upload the 4 gallery images.
 5. **License:** MIT.
