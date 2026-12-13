@@ -5,7 +5,8 @@ Everything to paste or upload is in this folder:
 | File | Use it for |
 |---|---|
 | `DESCRIPTION.md` | The page description (both sites accept Markdown) |
-| `CHANGELOG.md` | The changelog of each uploaded file |
+| `VERSIONS.md` | Settings and changelog for each of the 8 files |
+| `CHANGELOG.md` | The project-wide changelog |
 | `images/icon-512.png` | Project icon |
 | `images/showcase-hall.png` | Gallery image 1 (set as featured) |
 | `images/showcase-trading.png`, `images/showcase-row.png` | Gallery images 2 and 3 |
@@ -57,7 +58,7 @@ Everything to paste or upload is in this folder:
 | `lazyvillager-0.1.0+1.21.1-fabric.jar` | `0.1.0+1.21.1-fabric` | Fabric | 1.21.1 | Fabric API (required) |
 | `lazyvillager-0.1.0+1.21.1-neoforge.jar` | `0.1.0+1.21.1-neoforge` | NeoForge | 1.21.1 | none |
 
-   - Version name: `Lazy Villager 0.1.0` for all. Changelog: `CHANGELOG.md`.
+   - Version name and changelog: copy them from that file's section in `VERSIONS.md`.
    - Release channel: **Beta** is the honest choice for a first version (it passed every automated
      and real-server test, but nobody has played with it in survival yet). Switch to Release later.
 10. Submit for review. Modrinth reviews new projects by hand, usually within a few days.
@@ -79,7 +80,7 @@ Everything to paste or upload is in this folder:
    - Java version: **Java 25** for 26.x, **Java 21** for 1.21.x
    - Environment: **Server** (and Client, since it also works in singleplayer)
    - Relations (Fabric files only): **Fabric API**, required dependency
-   - Changelog: `CHANGELOG.md`
+   - Changelog: from that file's section in `VERSIONS.md`
 8. Submit. CurseForge also reviews new projects first.
 
 ## After publishing
