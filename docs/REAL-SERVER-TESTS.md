@@ -1,0 +1,50 @@
+# Real-server tests, 0.1.0
+
+Date: 2026-12-13. Each release jar from `dist/` was run on a real (production) server: Fabric server
+launcher + Fabric API, or the NeoForge server installer. The test drives the server console the way
+an admin would (`tools/server_test.py`):
+
+1. Builds a hall of 200 librarians in 1x1 glass cells, each with its own lectern, plus 1 free villager.
+2. Fast-forwards 2 minutes of game time, then checks `/lazyvillager stats` and `/lazyvillager why`.
+3. Measures tick time with the mod on, off (config + `/lazyvillager reload`) and on again.
+4. Uses `keepawake` on one villager and opens one cell: both must wake up.
+5. Restarts the server: the hall must go lazy again, and keep-awake must be remembered.
+6. Searches the log for errors or warnings from the mod or its mixins.
+
+## Results: 8 / 8 builds pass all 11 checks
+
+| Build | Checks | Lazy villagers | Tick time, mod off → on |
+|---|---|---|---|
+| 26.4 Fabric | 11/11 | 200 / 201 | 6.03 → 1.83 ms |
+| 26.4 NeoForge | 11/11 | 200 / 201 | 8.77 → 3.50 ms |
+| 26.3 Fabric | 11/11 | 200 / 201 | 9.20 → 3.40 ms |
+| 26.3 NeoForge | 11/11 | 200 / 201 | 9.53 → 3.40 ms |
+| 1.21.11 Fabric | 11/11 | 200 / 201 | 9.67 → 3.73 ms |
+| 1.21.11 NeoForge | 11/11 | 200 / 201 | 9.57 → 3.57 ms |
+| 1.21.1 Fabric | 11/11 | 200 / 201 | 7.73 → 3.23 ms |
+| 1.21.1 NeoForge | 11/11 | 200 / 201 | 8.47 → 3.57 ms |
+
+The free villager (the 201st) correctly keeps its AI everywhere. These servers do more than the
+benchmark's test world (a real world, saving, a free villager), so absolute numbers are higher;
+the mod still removes about 60-70% of the whole server's tick time.
+
+## In the game window (26.4 Fabric)
+
+A 26.4 client joined the 26.4 Fabric test server as a player. Villagers stand normally in their
+cells (no frozen or odd poses), and with a player online the server reported 198 / 201 lazy
+(the free one, the kept-awake one and the opened cell keep their AI) at 2.6 ms per tick.
+
+![Trading hall overview](screenshots/26.4-hall-overview.jpg)
+![Close-up of lazy librarians](screenshots/26.4-hall-closeup.jpg)
+
+Not covered yet: trading through the trade screen by hand, iron farms and breeders in survival,
+and other mods (Lithium, ServerCore, C2ME).
+
+## Re-run
+
+```
+python tools/server_test.py <server folder> <minecraft version> <fabric|neoforge>
+```
+
+The server folder must already hold the loader. On Windows, keep its path short (NeoForge's
+libraries go past the 260-character path limit in deep folders).

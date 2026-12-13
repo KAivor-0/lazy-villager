@@ -9,3 +9,4 @@ out/
 bin/
 *.log
 dist/
+testservers/
