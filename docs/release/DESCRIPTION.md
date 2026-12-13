@@ -4,6 +4,8 @@ Villagers locked in trading-hall cells still run their full AI every tick: looki
 paths and each other, even though they can't move. Lazy Villager notices when a villager is trapped
 with its job site and pauses that AI. Trading, restocking and leveling keep working like vanilla.
 
+![A trading hall where every librarian is lazy](PASTE-HALL-IMAGE-URL-HERE)
+
 ![Benchmark chart](PASTE-CHART-IMAGE-URL-HERE)
 
 | Trading hall | Vanilla | With Lazy Villager |
@@ -102,3 +104,5 @@ villagers you marked, which vanilla ignores.
 
 Found a bug or a villager that doesn't behave? Please report it with `/lazyvillager why` output and
 your `logs/latest.log`: PASTE-ISSUES-LINK-HERE
+
+Lazy Villager is open source under the MIT license.

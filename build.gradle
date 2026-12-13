@@ -99,5 +99,10 @@ subprojects {
             inputs.property('java_version', javaLevel)
             filesMatching('lazyvillager.mixins.json') { expand java_version: javaLevel }
         }
+
+        // Ship the license inside every jar
+        tasks.named('jar', Jar) {
+            from(rootProject.file('LICENSE')) { rename { 'LICENSE_lazyvillager' } }
+        }
     }
 }

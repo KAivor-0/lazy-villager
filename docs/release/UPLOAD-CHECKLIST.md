@@ -7,15 +7,15 @@ Everything to paste or upload is in this folder:
 | `DESCRIPTION.md` | The page description (both sites accept Markdown) |
 | `CHANGELOG.md` | The changelog of each uploaded file |
 | `images/icon-512.png` | Project icon |
-| `images/benchmark-chart.png` | Gallery image 1 (set as featured) |
-| `images/hall-overview.png`, `images/hall-closeup.png` | Gallery images 2 and 3 |
+| `images/showcase-hall.png` | Gallery image 1 (set as featured) |
+| `images/showcase-trading.png`, `images/showcase-row.png` | Gallery images 2 and 3 |
+| `images/benchmark-chart.png` | Gallery image 4 |
 | `images/logo.png`, `images/logo-original.png` | Banner / anything else (your original design is kept) |
 | `../../dist/*.jar` | The 8 files to upload |
 
 ## Before you start
 
-- [ ] **Pick a license.** The jars currently say "All Rights Reserved". Most performance mods are
-      open source (MIT or LGPL-3.0), which helps players and modpack makers trust and include them.
+- [x] **License: MIT.** The jars and the `LICENSE` file already say MIT; pick MIT on both sites.
 - [ ] **Bug report link.** Replace `PASTE-ISSUES-LINK-HERE` at the end of `DESCRIPTION.md`
       (a GitHub repository's Issues page, or a Discord). You can also delete that line.
 
@@ -26,21 +26,23 @@ Everything to paste or upload is in this folder:
   > Villagers trapped in trading halls pause their AI, cutting trading hall lag by up to 85%.
   > Trading, restocking and leveling still work like vanilla. Server-side.
 - **Gallery captions:**
-  1. Server time per tick in a trading hall, vanilla vs Lazy Villager
-  2. A 200-villager test hall in Minecraft 26.4
-  3. Lazy librarians stand normally in their cells
+  1. A trading hall where all 12 librarians are lazy
+  2. A lazy librarian still trades like vanilla
+  3. Works on any trading hall design
+  4. Server time per tick in a trading hall, vanilla vs Lazy Villager
 
 ## Modrinth
 
 1. Create a project: type **Mod**, name, summary, visibility **Draft** until everything is filled in.
 2. **Icon:** `images/icon-512.png`.
-3. **Gallery:** upload the 3 images with the captions above; mark the chart as featured.
+3. **Gallery:** upload the 4 images with the captions above; mark the trading hall shot as featured.
 4. **Description:** paste `DESCRIPTION.md`. Then open the chart in the gallery, copy its image link
-   and put it in place of `PASTE-CHART-IMAGE-URL-HERE`.
+   and put it in place of `PASTE-CHART-IMAGE-URL-HERE`; do the same for the trading hall shot
+   (`PASTE-HALL-IMAGE-URL-HERE`).
 5. **Tags:** Optimization, Mobs (and Utility if you want a third).
 6. **Environment:** server-side, works in singleplayer. If asked per side: **Client: optional**,
    **Server: required**.
-7. **License:** the one you picked.
+7. **License:** MIT.
 8. **Monetization:** in your account settings, set up payouts so you get the creator revenue.
 9. **Versions:** create one version per jar (8 in total):
 
@@ -65,9 +67,10 @@ Everything to paste or upload is in this folder:
 1. Create a project (Minecraft → Mods): name, summary, icon (`images/icon-512.png`).
 2. **Categories:** Performance if offered, plus Server Utility and Mobs.
 3. **Description:** switch the editor to Markdown and paste `DESCRIPTION.md`. Use the chart's link
-   from the Images tab in place of `PASTE-CHART-IMAGE-URL-HERE`.
-4. **Images:** upload the 3 gallery images.
-5. **License:** the one you picked.
+   from the Images tab in place of `PASTE-CHART-IMAGE-URL-HERE`, and the trading hall shot's link in
+   place of `PASTE-HALL-IMAGE-URL-HERE`.
+4. **Images:** upload the 4 gallery images.
+5. **License:** MIT.
 6. **Rewards:** join the CurseForge rewards program in your author settings.
 7. **Files:** upload the 8 jars. For each one:
    - Display name: e.g. `Lazy Villager 0.1.0 (26.4 Fabric)`
