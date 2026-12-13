@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "lazyvillager-tests",
+  "version": "1.0.0",
+  "name": "Lazy Villager Tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": ["com.lazyvillager.fabric.test.LazyVillagerGameTests"]
+  },
+  "depends": { "lazyvillager": "*" }
+}

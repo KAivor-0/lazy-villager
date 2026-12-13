@@ -1,0 +1,23 @@
+// Shared settings for both loaders. Loader specific setup lives in fabric/ and neoforge/.
+subprojects {
+    version = "${mod_version}+${minecraft_version}-${project.name}"
+    group = mod_group
+
+    pluginManager.withPlugin('java') {
+        base { archivesName = mod_id }
+
+        java {
+            toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
+            withSourcesJar()
+        }
+
+        tasks.withType(JavaCompile).configureEach {
+            options.encoding = 'UTF-8'
+            options.release = java_version as int
+        }
+
+        // Code shared by every loader lives in /common and is compiled into each loader jar.
+        sourceSets.main.java.srcDir(rootProject.file('common/src/main/java'))
+        sourceSets.main.resources.srcDir(rootProject.file('common/src/main/resources'))
+    }
+}

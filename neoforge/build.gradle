@@ -1,0 +1,61 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev'
+}
+
+// Automated in-game tests (shared with Fabric): ./gradlew :neoforge:runGameTestServer
+sourceSets {
+    gametest {
+        java.srcDir rootProject.file('common/src/gametest/java')
+        resources.srcDir rootProject.file('common/src/gametest/resources')
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+neoForge {
+    version = neoforge_version
+    addModdingDependenciesTo(sourceSets.gametest)
+
+    runs {
+        client { client(); gameDirectory = file('run/client') }
+        server { server(); programArgument '--nogui'; gameDirectory = file('run/server') }
+        gameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gametest
+            gameDirectory = file('run/gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+            // Benchmark: ./gradlew :neoforge:runGameTestServer -Pbenchmark   (optionally -Pvillagers=400)
+            if (project.hasProperty('benchmark')) {
+                systemProperty 'lazyvillager.benchmark', 'true'
+                systemProperty 'lazyvillager.benchmark.villagers', (project.findProperty('villagers') ?: '200').toString()
+            }
+        }
+        // Windows: trust the Windows certificate store so antivirus HTTPS scanning doesn't break Mojang services
+        if (System.getProperty('os.name').toLowerCase().contains('windows')) {
+            configureEach { jvmArgument '-Djavax.net.ssl.trustStoreType=Windows-ROOT' }
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gametest)
+        }
+    }
+}
+
+// Fills in neoforge.mods.toml from gradle.properties
+def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    def props = [
+        mod_id: mod_id, mod_name: mod_name, mod_version: project.version,
+        mod_description: mod_description, mod_license: mod_license,
+        neoforge_version: neoforge_version, neoforge_minecraft_range: neoforge_minecraft_range
+    ]
+    inputs.properties props
+    expand props
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata

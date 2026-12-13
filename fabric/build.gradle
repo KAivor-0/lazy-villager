@@ -1,0 +1,61 @@
+plugins {
+    id 'java'
+    id 'net.fabricmc.fabric-loom'
+}
+
+loom {
+    mods {
+        "${mod_id}" { sourceSet sourceSets.main }
+    }
+    runs {
+        // Dedicated server run, used for quick "does it load" checks and benchmarks.
+        server { runDir = 'run/server' }
+        client { runDir = 'run/client' }
+        // Windows: trust the Windows certificate store so antivirus HTTPS scanning doesn't break Mojang services
+        if (System.getProperty('os.name').toLowerCase().contains('windows')) {
+            configureEach { vmArg '-Djavax.net.ssl.trustStoreType=Windows-ROOT' }
+        }
+    }
+}
+
+// Automated in-game tests: ./gradlew :fabric:runGameTest
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "${mod_id}-tests"
+        enableGameTests = true
+        enableClientGameTests = false
+        eula = false
+    }
+}
+
+// Test bodies are shared with NeoForge
+sourceSets.gametest.java.srcDir(rootProject.file('common/src/gametest/java'))
+sourceSets.gametest.resources.srcDir(rootProject.file('common/src/gametest/resources'))
+
+// Benchmark: ./gradlew :fabric:runGameTest -Pbenchmark   (optionally -Pvillagers=400)
+if (project.hasProperty('benchmark')) {
+    def villagers = project.findProperty('villagers') ?: '200'
+    loom.runs.matching { it.name == 'gameTest' }.configureEach {
+        vmArg '-Dlazyvillager.benchmark=true'
+        vmArg "-Dlazyvillager.benchmark.villagers=${villagers}"
+        vmArg '-Dfabric-api.gametest.filter=lazyvillager-tests:*benchmark'
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}
+
+processResources {
+    def props = [
+        version: project.version, mod_id: mod_id, mod_name: mod_name,
+        mod_description: mod_description, mod_license: mod_license,
+        minecraft_version: minecraft_version, fabric_loader_version: fabric_loader_version,
+        java_version: java_version
+    ]
+    inputs.properties props
+    filesMatching('fabric.mod.json') { expand props }
+}
