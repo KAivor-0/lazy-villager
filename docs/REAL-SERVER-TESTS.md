@@ -83,6 +83,11 @@ Notes:
   installed. That is C2ME's own message, unrelated to Lazy Villager.
 - No mixin errors or conflicts with Lazy Villager on any build.
 
+## Older loader builds
+
+The jars accept any NeoForge build of their Minecraft version and Fabric Loader 0.15 or newer.
+Checked on 1.21.1 with Fabric Loader 0.16.14 and NeoForge 21.1.100: both pass all 11 checks.
+
 ## Re-run
 
 ```

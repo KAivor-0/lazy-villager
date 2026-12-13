@@ -6,13 +6,14 @@
   "description": "${mod_description}",
   "authors": [],
   "license": "${mod_license}",
+  "icon": "assets/lazyvillager/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": ["com.lazyvillager.fabric.LazyVillagerFabric"]
   },
   "mixins": ["lazyvillager.mixins.json"],
   "depends": {
-    "fabricloader": ">=${fabric_loader_version}",
+    "fabricloader": ">=0.15.0",
     "minecraft": "~${minecraft_version}",
     "java": ">=${java_version}",
     "fabric-api": "*"

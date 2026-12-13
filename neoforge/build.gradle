@@ -50,7 +50,7 @@ def generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     def props = [
         mod_id: mod_id, mod_name: mod_name, mod_version: project.version,
         mod_description: mod_description, mod_license: mod_license,
-        neoforge_version: neoforge_version, neoforge_minecraft_range: neoforge_minecraft_range
+        neoforge_version: neoforge_version, neoforge_min_range: neoforge_min_range, neoforge_minecraft_range: neoforge_minecraft_range
     ]
     inputs.properties props
     expand props
