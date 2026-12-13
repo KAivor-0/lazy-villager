@@ -6,7 +6,7 @@ plugins {
 // Automated in-game tests (shared with Fabric): ./gradlew :neoforge:runGameTestServer
 sourceSets {
     gametest {
-        java.srcDir shared_gametest_java
+        java.setSrcDirs(gametest_java_dirs)
         resources.srcDir rootProject.file('common/src/gametest/resources')
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output

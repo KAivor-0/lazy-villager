@@ -31,7 +31,15 @@ def ERA_REPLACEMENTS = [
         'Blocks.BED.pick(DyeColor.RED)': 'Blocks.RED_BED',
         'helper.setTime(': 'helper.getLevel().setDayTime(',
     ],
-    mc1_21_1: [:],
+    mc1_21_1: [
+        'EntityTypes.OAK_BOAT': 'EntityType.BOAT',
+        'EntityTypes.': 'EntityType.', 'entity.EntityTypes;': 'entity.EntityType;',
+        'Blocks.BED.pick(DyeColor.RED)': 'Blocks.RED_BED',
+        'helper.setTime(': 'helper.getLevel().setDayTime(',
+        'npc.villager.': 'npc.',
+        'vehicle.boat.Boat;': 'vehicle.Boat;',
+        'withProfession(helper.getLevel().registryAccess(), ': 'setProfession(',
+    ],
 ]
 def replacements = ERA_REPLACEMENTS[renames]
 
@@ -80,6 +88,11 @@ subprojects {
         def versionJava = rootProject.file("common/src/versions/${minecraft_version}/java")
         if (versionJava.exists()) sourceSets.main.java.srcDir(versionJava)
         sourceSets.main.resources.srcDir(rootProject.file('common/src/main/resources'))
+
+        // Game test sources: the loader's own test classes (src/gametest-<era>/java when a version
+        // needs different ones), the shared test bodies, and this era's TestCompat.
+        def loaderTests = file("src/gametest-${era}/java").exists() ? file("src/gametest-${era}/java") : file('src/gametest/java')
+        ext.set('gametest_java_dirs', [loaderTests, shared_gametest_java, rootProject.file("common/src/${era}-gametest/java")])
 
         tasks.named('processResources', ProcessResources) {
             def javaLevel = java_version

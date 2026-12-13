@@ -9,9 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.npc.villager.Villager;
@@ -25,8 +23,6 @@ import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BedPart;
-import net.minecraft.world.level.storage.TagValueInput;
-import net.minecraft.world.level.storage.TagValueOutput;
 
 /**
  * In-game tests shared by both loaders (Fabric and NeoForge only register them).
@@ -135,7 +131,7 @@ public final class LazyVillagerTests {
         helper.succeedWhen(() -> {
             assertLazy(helper, villager, true, "should be lazy while restocking");
             if (offer.isOutOfStock()) {
-                throw helper.assertionException("offer not restocked yet");
+                throw TestCompat.failure(helper, "offer not restocked yet");
             }
         });
     }
@@ -154,14 +150,10 @@ public final class LazyVillagerTests {
         Villager original = helper.spawn(EntityTypes.VILLAGER, VILLAGER);
         ((LazyVillagerState) original).lazyvillager$setKeepAwake(true);
 
-        TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, helper.getLevel().registryAccess());
-        original.saveWithoutId(output);
-        CompoundTag saved = output.buildResult();
-
         Villager copy = helper.spawn(EntityTypes.VILLAGER, VILLAGER.east());
-        copy.load(TagValueInput.create(ProblemReporter.DISCARDING, helper.getLevel().registryAccess(), saved));
+        TestCompat.copySaveData(helper, original, copy);
         if (!((LazyVillagerState) copy).lazyvillager$isKeepAwake()) {
-            throw helper.assertionException("keep-awake flag was not saved");
+            throw TestCompat.failure(helper, "keep-awake flag was not saved");
         }
         helper.succeed();
     }
@@ -175,7 +167,7 @@ public final class LazyVillagerTests {
                 .withCallback((success, result) -> succeeded[0] = success);
             server.getCommands().performPrefixedCommand(source, command);
             if (!succeeded[0]) {
-                throw helper.assertionException("command failed: /" + command);
+                throw TestCompat.failure(helper, "command failed: /" + command);
             }
         }
         helper.succeed();
@@ -234,7 +226,7 @@ public final class LazyVillagerTests {
         boolean lazy = ((LazyVillagerState) villager).lazyvillager$isLazy();
         if (lazy != expected) {
             String why = LazyLogic.whyNotEligible(villager, helper.getLevel());
-            throw helper.assertionException(message + " (lazy=" + lazy + ", reason: " + (why == null ? "eligible" : why)
+            throw TestCompat.failure(helper, message + " (lazy=" + lazy + ", reason: " + (why == null ? "eligible" : why)
                 + ", pos " + villager.position() + ")");
         }
     }

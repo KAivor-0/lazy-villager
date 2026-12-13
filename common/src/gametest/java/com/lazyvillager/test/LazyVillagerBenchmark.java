@@ -56,7 +56,7 @@ public final class LazyVillagerBenchmark {
         }
 
         if (VILLAGERS < 1 || VILLAGERS > MAX_VILLAGERS) {
-            throw helper.assertionException("villagers must be between 1 and " + MAX_VILLAGERS + ", got " + VILLAGERS);
+            throw TestCompat.failure(helper, "villagers must be between 1 and " + MAX_VILLAGERS + ", got " + VILLAGERS);
         }
 
         LazyConfig config = LazyConfig.get();
@@ -100,7 +100,7 @@ public final class LazyVillagerBenchmark {
             String report = report(phaseNames, samples, lazyCounts, villagers);
             LazyVillager.LOGGER.info("[benchmark]\n{}", report);
             if (lazyCounts[1] < villagers.size() * 0.95) {
-                throw helper.assertionException("only " + lazyCounts[1] + " of " + villagers.size() + " villagers became lazy");
+                throw TestCompat.failure(helper, "only " + lazyCounts[1] + " of " + villagers.size() + " villagers became lazy");
             }
             helper.succeed();
         });

@@ -38,8 +38,15 @@ Skipped: 1.21.2 to 1.21.10 (few users, people moved to 1.21.11 or 26.x).
 - **Mojang names everywhere.** On 1.21.x we use official Mojang mappings too, so the same code
   works on every version with few changes.
 - Project layout: `common` (shared code, compiled into each jar) + `fabric` + `neoforge`.
-- Multi-version: **Stonecutter**, added at the backport phase.
-- Java 25 for 26.x builds, Java 21 for 1.21.x builds. Gradle 9.9.4, Loom 1.20.2, ModDevGradle 2.0.150.
+- Multi-version (no Stonecutter needed, the differences turned out small): one build, one version at a time
+  with `-Pmc=<version>` (default 26.4). Per-version loader versions in `versions/<mc>.properties`.
+  - Shared code is written for 26.x. Older versions get it copied with a few text renames (`build.gradle`).
+  - Code that really differs: `common/src/<era>/java` (`Compat`, save mixin), `common/src/<era>-gametest/java`
+    (`TestCompat`), `common/src/versions/<mc>/java` (single files), `<loader>/src/gametest-<era>/java`
+    (1.21.1's old game test system).
+  - `build-all.ps1` / `build-all.sh` build every version into `dist/`.
+- Java 25 for 26.x builds, Java 21 for 1.21.x builds. Gradle 9.9.4, Loom 1.20.2 (`fabric-loom-remap` +
+  Mojang mappings on 1.21.x), ModDevGradle 2.0.150.
 - No dependencies besides Fabric API on Fabric. Config is our own small JSON file.
 - This PC: Avast scans HTTPS, so Java needs `-Djavax.net.ssl.trustStoreType=Windows-ROOT`
   (already in `gradle.properties` and the dev run configs; set `JAVA_OPTS` to the same for `gradlew`).
@@ -96,7 +103,7 @@ placed nearby, or the config/admin says so. Its brain memories are kept, so it c
 | Restocking breaks | Covered by a game test on both loaders |
 | Iron farms or breeders stop | Bed rule + job rule; game tests cover both. Still test 2 real iron farm designs |
 | Conflicts with Lithium, ServerCore, C2ME, "Let Me Get Out", other villager mods | To test |
-| Vanilla code differs between 1.21.1, 1.21.11 and 26.x | Keep mixins small; Stonecutter blocks for the differences |
+| Vanilla code differs between 1.21.1, 1.21.11 and 26.x | Done: small Compat classes per era, all tests pass on every version |
 | Villager looks "frozen" in a weird pose | Looks at its customer; check visually in a real client |
 
 ## 5. Work phases
@@ -116,7 +123,8 @@ placed nearby, or the config/admin says so. Its brain memories are kept, so it c
 8. **Benchmark** (DONE): automated, see `benchmarks/RESULTS.md`. 200 villagers: 4.69 -> 0.71 ms/tick
    (-85%), 400 villagers: 10.12 -> 1.46 ms/tick (-86%), same on NeoForge.
    Re-run: `./gradlew :fabric:runGameTest -Pbenchmark -Pvillagers=200`.
-9. **Backports**: 26.3, 1.21.11, then 1.21.1.
+9. **Backports** (DONE): 26.3, 1.21.11 and 1.21.1, Fabric + NeoForge. All game tests pass on all 8
+   builds. 1.21.1 benchmark: 200 villagers 5.49 -> 0.99 ms/tick (-82%).
 10. **Release**: Modrinth + CurseForge pages, icon, benchmark chart, FAQ ("does it break iron
     farms?"), source on GitHub.
 
@@ -125,7 +133,7 @@ placed nearby, or the config/admin says so. Its brain memories are kept, so it c
 - A 200-villager hall costs close to nothing in MSPT. (Met: -85%.)
 - Trading, restock, leveling and curing behave like vanilla in side-by-side tests.
 - Iron farms and breeders work unchanged.
-- Builds for 26.4 and 26.3 (Fabric + NeoForge), 1.21.11 and 1.21.1, published.
+- Builds for 26.4 and 26.3 (Fabric + NeoForge), 1.21.11 and 1.21.1, published. (Built and tested; not published yet.)
 
 ## 7. Open questions
 
