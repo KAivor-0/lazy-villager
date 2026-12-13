@@ -38,7 +38,7 @@ cells (no frozen or odd poses), and with a player online the server reported 198
 ![Close-up of lazy librarians](screenshots/26.4-hall-closeup.jpg)
 
 Not covered yet: trading through the trade screen by hand, iron farms and breeders in survival,
-and other mods (ServerCore, C2ME). Lithium: tested, see below.
+Lithium, ServerCore and C2ME: tested, see below.
 
 ## With Lithium: 8 / 8 builds pass all 11 checks
 
@@ -58,6 +58,30 @@ Lithium loaded with all its options on in every run, and the logs show no mixin 
 
 Lithium alone already makes the hall cheaper (the "off" column is lower than without Lithium), and
 Lazy Villager still removes about half to two thirds of what is left: the two stack.
+
+## With Lithium + ServerCore + C2ME: 8 / 8 builds pass all 11 checks
+
+The same test with a typical performance server stack: Lithium, ServerCore and C2ME together
+(official Modrinth releases, checksums verified; C2ME only publishes alpha builds).
+
+| Build | ServerCore | C2ME | Checks | Tick time, mod off → on |
+|---|---|---|---|---|
+| 26.4 Fabric | 1.6.0 | 0.4.2-alpha.0.159 | 11/11 | 7.93 → 2.70 ms |
+| 26.4 NeoForge | 1.6.0 | 0.4.2-alpha.0.115 | 11/11 | 6.23 → 2.13 ms |
+| 26.3 Fabric | 1.5.21 | 0.4.2-alpha.0.126 | 11/11 | 6.20 → 2.43 ms |
+| 26.3 NeoForge | 1.5.21 | 0.4.2-alpha.0.110 | 11/11 | 6.27 → 2.40 ms |
+| 1.21.11 Fabric | 1.5.15 | 0.4.0-alpha.0.28 | 11/11 | 6.13 → 3.00 ms |
+| 1.21.11 NeoForge | 1.5.15 | 0.3.6+alpha.0.80 | 11/11 | 6.43 → 2.80 ms |
+| 1.21.1 Fabric | 1.5.19 | 0.4.0-alpha.0.30 | 11/11 | 5.93 → 2.93 ms |
+| 1.21.1 NeoForge | 1.5.19 | 0.4.0-alpha.0.124 | 11/11 | 5.40 → 2.73 ms |
+
+Notes:
+- With C2ME, chunks and their entities load in the background a few seconds after the server
+  says "Done". Right after a restart `/lazyvillager stats` can briefly show 0 villagers; about
+  10 seconds later all 201 are back, lazy, with keep-awake remembered. Nothing is lost. (FAQ item.)
+- C2ME logs a mixin warning about its optional ScalableLux support when ScalableLux isn't
+  installed. That is C2ME's own message, unrelated to Lazy Villager.
+- No mixin errors or conflicts with Lazy Villager on any build.
 
 ## Re-run
 

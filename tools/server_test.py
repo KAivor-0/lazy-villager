@@ -233,6 +233,13 @@ def main():
         s.stop()
         s = Server(folder, mc, loader)
         s.start()
+        # Mods like C2ME load chunks (and their entities) in the background, a few seconds after "Done":
+        # wait until the villagers are back before checking them.
+        for _ in range(60):
+            m = s.ask("lazyvillager stats", r"Total: (\d+) / (\d+)")
+            if int(m.group(2)) >= 201:
+                break
+            time.sleep(1)
         s.run_ticks(300)
         m = s.ask("lazyvillager stats", r"Total: (\d+) / (\d+)")
         check("after restart the hall is lazy again", int(m.group(1)) == 198 and int(m.group(2)) == 201,
@@ -247,10 +254,14 @@ def main():
 
     log = (folder / "logs" / "latest.log")
     text = log.read_text(encoding="utf-8", errors="replace") if log.exists() else "\n".join(s.log)
-    bad = [l for l in text.splitlines()
-           if re.search(r"lazyvillager|LazyVillager|Lazy Villager|Mixin", l)
-           and re.search(r"ERROR|WARN|Exception|failed", l, re.I)]
+    lines = text.splitlines()
+    # Ours: anything that names the mod, and any mixin error (a failed mixin can be caused by a conflict with us)
+    bad = [l for l in lines
+           if (re.search(r"lazyvillager|LazyVillager|Lazy Villager", l) and re.search(r"ERROR|WARN|Exception|failed", l, re.I))
+           or (re.search(r"Mixin", l) and re.search(r"ERROR|Exception|apply failed|InvalidInjection", l))]
     check("no errors or warnings from the mod in the log", not bad, "; ".join(bad[:3]))
+    # Other mods' own mixin warnings (e.g. optional integrations with mods that aren't installed): listed, not failed
+    result["other_mod_warnings"] = [l.split("]: ", 1)[-1][:200] for l in lines if "WARN" in l and "Mixin" in l][:10]
 
     result["passed"] = all(c["ok"] for c in checks)
     (folder / ("lazyvillager-server-test" + ("-with-" + "-".join(o.split("-")[0] for o in others) if others else "") + ".json")).write_text(json.dumps(result, indent=2), encoding="utf-8")
