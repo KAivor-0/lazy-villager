@@ -112,6 +112,6 @@ mark on villagers you flagged, and vanilla ignores it.
 | 1.21.1 | Yes (needs Fabric API) | Yes |
 
 If you find a bug or a villager that doesn't behave, please report it here with the output of
-`/lazyvillager why` and your `logs/latest.log`: PASTE-ISSUES-LINK-HERE
+`/lazyvillager why` and your `logs/latest.log`: https://github.com/KAivor-0/lazy-villager/issues
 
 Lazy Villager is open source under the MIT license.

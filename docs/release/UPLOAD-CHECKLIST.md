@@ -18,8 +18,7 @@ Everything to paste or upload is in this folder:
 ## Before you start
 
 - [x] **License: MIT.** The jars and the `LICENSE` file already say MIT; pick MIT on both sites.
-- [ ] **Bug report link.** Replace `PASTE-ISSUES-LINK-HERE` at the end of `DESCRIPTION.md`
-      (a GitHub repository's Issues page, or a Discord). You can also delete that line.
+- [x] **Bug report link:** https://github.com/KAivor-0/lazy-villager/issues (already in `DESCRIPTION.md`).
 
 ## Shared page details
 

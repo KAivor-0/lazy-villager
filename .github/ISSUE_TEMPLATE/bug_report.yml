@@ -1,0 +1,40 @@
+name: Bug report
+description: Something broke, crashed, or a villager doesn't behave
+labels: [bug]
+body:
+  - type: input
+    id: mc
+    attributes:
+      label: Minecraft version and loader
+      placeholder: e.g. 1.21.1 NeoForge
+    validations:
+      required: true
+  - type: input
+    id: modversion
+    attributes:
+      label: Lazy Villager version
+      placeholder: e.g. 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead? Steps to reproduce help a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Output of /lazyvillager why
+      description: Look at the villager that misbehaves and run the command. Paste the chat line here.
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: The list of mods you use, or the modpack name and version.
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Upload logs/latest.log (or a crash report) to a paste site like mclo.gs and put the link here.

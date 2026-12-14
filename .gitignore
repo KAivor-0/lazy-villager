@@ -10,3 +10,5 @@ bin/
 *.log
 dist/
 testservers/
+__pycache__/
+*.pyc
